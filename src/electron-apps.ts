@@ -39,6 +39,13 @@ export const builtinApps: Record<string, ElectronAppEntry> = {
     displayName: 'Antigravity',
   },
   'chatgpt-app': { port: 9236, processName: 'ChatGPT',      bundleId: 'com.openai.chat',                displayName: 'ChatGPT' },
+  'trae-cn':      {
+    port: 39240,
+    processName: 'Trae CN',
+    executableNames: ['Electron'],
+    bundleId: 'cn.trae.app',
+    displayName: 'Trae CN',
+  },
 };
 
 /** Merge builtin + user-defined apps. User entries are additive only. */
