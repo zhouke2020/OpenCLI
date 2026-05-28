@@ -1327,6 +1327,11 @@ chrome.runtime.onStartup.addListener(() => {
   initialize();
 });
 initialize();
+if (chrome.idle?.onStateChanged?.addListener) {
+  chrome.idle.onStateChanged.addListener((newState) => {
+    if (newState === "active") void connect();
+  });
+}
 chrome.alarms.onAlarm.addListener(async (alarm) => {
   if (alarm.name === "keepalive") void connect();
   const leaseKey = leaseKeyFromAlarmName(alarm.name);
